@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taylor Made Land Services | Lafayette, LA</title>
+  <meta name="description" content="Taylor Made Land Services, LLC provides premium dirt work, land clearing, demolition, fencing, vinyl skirting, tree removal, shredding, and statewide service from Lafayette, Louisiana.">
+  <style>
+    :root{
+      --bg:#081018;
+      --bg2:#0d1620;
+      --surface:#101b27;
+      --surface2:#142131;
+      --card:#112030;
+      --text:#f4f7fb;
+      --muted:#b6c2cf;
+      --line:rgba(255,255,255,.09);
+      --accent:#d7b46a;
+      --accent2:#8f6d2f;
+      --accent3:#e8d6aa;
+      --shadow:0 24px 60px rgba(0,0,0,.28);
+      --shadow2:0 18px 38px rgba(0,0,0,.22);
+      --radius:22px;
+      --radius2:28px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(215,180,106,.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(143,109,47,.14), transparent 28%),
+        linear-gradient(180deg, #061019 0%, #08121b 42%, #0a121a 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(var(--max), calc(100% - 40px)); margin:0 auto}
+    .topbar{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 14, 22, .72);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      min-height:78px; gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; min-width:0;
+    }
+    .brand-mark{
+      width:46px;height:46px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(215,180,106,.95), rgba(143,109,47,.96));
+      box-shadow: 0 12px 30px rgba(215,180,106,.16);
+      display:grid; place-items:center;
+      color:#1b1407; font-weight:800; letter-spacing:.04em;
+      flex:none;
+    }
+    .brand-text{display:flex; flex-direction:column; line-height:1.1; min-width:0}
+    .brand-text strong{font-size:1rem; letter-spacing:.02em}
+    .brand-text span{font-size:.84rem; color:var(--muted)}
+    .navlinks{display:flex; align-items:center; gap:24px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      color:#dfe7ef; font-size:.95rem; opacity:.92;
+      position:relative; padding:8px 0;
+    }
+    .navlinks a:after{
+      content:""; position:absolute; left:0; bottom:4px; width:100%; height:1px;
+      background:linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform:scaleX(0); transform-origin:center; transition:transform .28s ease;
+    }
+    .navlinks a:hover:after{transform:scaleX(1)}
+    .hero{
+      position:relative;
+      padding:76px 0 48px;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(135deg, rgba(8,16,24,.78) 0%, rgba(8,16,24,.54) 52%, rgba(8,16,24,.18) 100%),
+        radial-gradient(circle at 85% 20%, rgba(215,180,106,.18), transparent 24%),
+        radial-gradient(circle at 20% 70%, rgba(143,109,47,.14), transparent 24%);
+      z-index:0;
+    }
+    .hero-grid{
+      position:relative; z-index:1;
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:28px;
+      align-items:stretch;
+      min-height: 680px;
+    }
+    .hero-copy{
+      background: linear-gradient(180deg, rgba(16,27,39,.82), rgba(13,22,32,.76));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      padding:46px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:.84rem; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--accent3); margin-bottom:18px;
+    }
+    .eyebrow:before{
+      content:""; width:34px; height:1px; background:linear-gradient(90deg, var(--accent), transparent);
+    }
+    h1{
+      margin:0;
+      font-size:clamp(2.5rem, 5vw, 4.9rem);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      max-width:10ch;
+    }
+    .lead{
+      margin:22px 0 0;
+      font-size:1.08rem;
+      line-height:1.8;
+      color:#d6dfeb;
+      max-width:60ch;
+    }
+    .hero-actions{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:30px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:15px 22px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      letter-spacing:.01em;
+      transition:transform .24s ease, box-shadow .24s ease, background .24s ease, border-color .24s ease;
+      cursor:pointer;
+      box-shadow:none;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent) 0%, #f1dfb4 100%);
+      color:#1a1408;
+      box-shadow:0 14px 35px rgba(215,180,106,.22);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      border-color:rgba(255,255,255,.12);
+    }
+    .hero-meta{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:36px;
+    }
+    .meta{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:18px 16px;
+      box-shadow:var(--shadow2);
+    }
+    .meta strong{
+      display:block;
+      font-size:1.08rem;
+      margin-bottom:6px;
+      color:#fff5dd;
+    }
+    .meta span{color:var(--muted); font-size:.94rem; line-height:1.5}
+    .hero-visual{
+      border-radius:var(--radius2);
+      overflow:hidden;
+      position:relative;
+      min-height: 680px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg, rgba(8,16,24,.1), rgba(8,16,24,.45)),
+        radial-gradient(circle at 18% 22%, rgba(215,180,106,.22), transparent 21%),
+        radial-gradient(circle at 78% 36%, rgba(255,255,255,.1), transparent 18%),
+        linear-gradient(135deg, #162635 0%, #0f1b28 45%, #08131f 100%);
+      display:flex; align-items:flex-end;
+      padding:26px;
+    }
+    .visual-panel{
+      width:100%;
+      background:rgba(7,13,20,.62);
+      border:1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(8px);
+      border-radius:24px;
+      padding:22px;
+      display:grid;
+      gap:16px;
+    }
+    .visual-badge{
+      display:inline-flex; align-items:center; gap:10px;
+      color:#f2e0b7; font-size:.85rem; letter-spacing:.15em; text-transform:uppercase;
+    }
+    .visual-badge i{
+      width:10px; height:10px; border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(215,180,106,.14);
+      display:inline-block;
+    }
+    .visual-stats{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+    }
+    .stat{
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .stat strong{display:block; font-size:1.2rem; margin-bottom:6px}
+    .stat span{display:block; color:var(--muted); font-size:.92rem; line-height:1.5}
+    section{padding:76px 0}
+    .section-head{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:28px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:clamp(1.8rem, 3vw, 3rem);
+      letter-spacing:-.03em;
+      line-height:1.08;
+    }
+    .section-head p{
+      margin:0; color:var(--muted); max-width:56ch; line-height:1.7;
+      font-size:1rem;
+    }
+    .services-grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(18,31,45,.92), rgba(12,21,31,.92));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow2);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+      min-height:250px;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(215,180,106,.24)}
+    .icon{
+      width:54px; height:54px; border-radius:18px;
+      background:linear-gradient(135deg, rgba(215,180,106,.92), rgba(143,109,47,.9));
+      display:grid; place-items:center; color:#1a1408; font-size:1.35rem; font-weight:900;
+      box-shadow:0 16px 30px rgba(215,180,106,.14);
+      margin-bottom:18px;
+    }
+    .card h3{margin:0 0 10px; font-size:1.3rem}
+    .card p{margin:0; color:var(--muted); line-height:1.75}
+    .about{
+      display:grid; grid-template-columns: .95fr 1.05fr; gap:24px; align-items:stretch;
+    }
+    .about-visual{
+      border-radius:var(--radius2);
+      overflow:hidden;
+      min-height:520px;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(8,16,24,.18), rgba(8,16,24,.74)),
+        linear-gradient(135deg, #152536 0%, #0d1a27 100%);
+      position:relative;
+      isolation:isolate;
+    }
+    .about-visual img{
+      width:100%; height:100%; object-fit:cover; opacity:.96;
+    }
+    .about-visual .overlay{
+      position:absolute; inset:auto 20px 20px 20px;
+      background:rgba(8,15,22,.72);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:22px;
+      padding:18px 18px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .about-panel{
+      background:linear-gradient(180deg, rgba(18,31,45,.92), rgba(12,21,31,.92));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow2);
+      padding:36px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .about-panel p{
+      color:var(--muted);
+      line-height:1.82;
+      font-size:1rem;
+      margin:0 0 16px;
+    }
+    .about-list{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:18px;
+    }
+    .pill{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:14px 16px;
+      color:#e8eef5;
+      line-height:1.4;
+    }
+    .trust-grid{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    }
+    .trust{
+      padding:24px 20px;
+      background:linear-gradient(180deg, rgba(18,31,45,.9), rgba(12,21,31,.92));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      box-shadow:var(--shadow2);
+    }
+    .trust strong{display:block; margin-bottom:10px; font-size:1.05rem}
+    .trust span{color:var(--muted); line-height:1.7; font-size:.96rem}
+    .cta{
+      padding:0 0 76px;
+    }
+    .cta-box{
+      border-radius:34px;
+      padding:44px;
+      background:
+        radial-gradient(circle at top right, rgba(215,180,106,.22), transparent 26%),
+        linear-gradient(135deg, rgba(23,38,52,.98), rgba(10,18,26,.98));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+      display:flex; align-items:center; justify-content:space-between; gap:22px;
+    }
+    .cta-box h2{margin:0 0 10px; font-size:clamp(1.7rem, 3vw, 2.6rem)}
+    .cta-box p{margin:0; color:var(--muted); line-height:1.7; max-width:62ch}
+    .contact-grid{
+      display:grid; grid-template-columns: .9fr 1.1fr; gap:22px;
+    }
+    .contact-card, .contact-form{
+      background:linear-gradient(180deg, rgba(18,31,45,.92), rgba(12,21,31,.92));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:28px;
+      box-shadow:var(--shadow2);
+      padding:30px;
+    }
+    .contact-item{
+      display:flex; gap:14px; align-items:flex-start;
+      padding:18px 0; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .contact-item:last-child{border-bottom:0}
+    .contact-item .mini{
+      width:40px; height:40px; border-radius:14px;
+      background:rgba(215,180,106,.12);
+      border:1px solid rgba(215,180,106,.22);
+      display:grid; place-items:center; color:var(--accent3); font-weight:800;
+      flex:none;
+    }
+    .contact-item strong{display:block; margin-bottom:5px}
+    .contact-item span, .contact-item a{color:var(--muted); line-height:1.65}
+    .contact-form h3{margin:0 0 12px; font-size:1.35rem}
+    .contact-form p{margin:0 0 18px; color:var(--muted); line-height:1.75}
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .field{display:flex; flex-direction:column; gap:8px; margin-bottom:14px}
+    label{font-size:.9rem; color:#dce4ed}
+    input, textarea{
+      width:100%;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.09);
+      color:var(--text);
+      border-radius:16px;
+      padding:14px 15px;
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      font:inherit;
+    }
+    input:focus, textarea:focus{
+      border-color:rgba(215,180,106,.55);
+      box-shadow:0 0 0 4px rgba(215,180,106,.12);
+      background:rgba(255,255,255,.055);
+    }
+    textarea{min-height:146px; resize:vertical}
+    .footer{
+      padding:26px 0 38px;
+      color:#9fb0c0;
+    }
+    .footer-inner{
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:22px;
+      font-size:.95rem;
+    }
+    .subtle{color:var(--muted)}
+    @media (max-width: 980px){
+      .hero-grid,.about,.contact-grid,.services-grid,.trust-grid{grid-template-columns:1fr}
+      .hero-visual,.hero-copy{min-height:auto}
+      .hero{padding-top:30px}
+      .cta-box{flex-direction:column; align-items:flex-start}
+    }
+    @media (max-width: 720px){
+      .wrap{width:min(var(--max), calc(100% - 28px))}
+      .nav{flex-direction:column; align-items:flex-start; padding:14px 0}
+      .navlinks{gap:16px}
+      .hero-copy,.about-panel,.contact-card,.contact-form,.card,.cta-box{padding:24px}
+      .hero-meta,.about-list,.form-row{grid-template-columns:1fr}
+      section{padding:58px 0}
+      .hero{padding-bottom:30px}
+      .visual-stats{grid-template-columns:1fr}
+      h1{max-width:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="Taylor Made Land Services home">
+          <div class="brand-mark">TM</div>
+          <div class="brand-text">
+            <strong>Taylor Made Land Services</strong>
+            <span>Lafayette, Louisiana</span>
+          </div>
+        </a>
+        <div class="navlinks">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#why">Why Choose Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Professional land services in south Louisiana</div>
+            <h1>Built for the work your property actually needs.</h1>
+            <p class="lead">Taylor Made Land Services, LLC delivers dependable dirt work, land clearing, demolition, fencing, vinyl skirting, tree removal, shredding, and more for residential and commercial projects across Lafayette, the Acadiana area, and statewide. Fully insured, detail-focused, and equipped to handle jobs with the care and consistency serious property owners expect.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">About</a>
+              <a class="btn btn-secondary" href="tel:+13372588818">Call (337) 258-8818</a>
+            </div>
+            <div class="hero-meta">
+              <div class="meta">
+                <strong>Fully insured</strong>
+                <span>Protection and professionalism on every job.</span>
+              </div>
+              <div class="meta">
+                <strong>Statewide service</strong>
+                <span>Responsive support throughout Louisiana.</span>
+              </div>
+              <div class="meta">
+                <strong>Acadiana based</strong>
+                <span>Local knowledge with broad project capability.</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Premium project showcase">
+            <div class="visual-panel">
+              <div class="visual-badge"><i></i> Site preparation, clearing, and exterior improvements</div>
+              <div class="visual-stats">
+                <div class="stat">
+                  <strong>Precision grading</strong>
+                  <span>Clean, functional groundwork that supports the next stage of your project.</span>
+                </div>
+                <div class="stat">
+                  <strong>Jobsite-ready results</strong>
+                  <span>Efficient execution with attention to safety, access, and finish quality.</span>
+                </div>
+                <div class="stat">
+                  <strong>Property cleanup</strong>
+                  <span>Clearing, shredding, and removal services designed to restore usable space.</span>
+                </div>
+                <div class="stat">
+                  <strong>Durable upgrades</strong>
+                  <span>Fencing and vinyl skirting installed to enhance your property’s presentation.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Core services built around cleanup, access, and long-term value.</h2>
+          </div>
+          <p>From raw land to finished improvements, Taylor Made Land Services brings the equipment, experience, and discipline needed to move projects forward without unnecessary delays.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>Dirt Work &amp; Site Preparation</h3>
+            <p>Reliable grading, leveling, and preparation for pads, driveways, drainage improvements, and new construction support. The goal is simple: create a cleaner, more functional foundation for what comes next.</p>
+          </article>
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>Land Clearing &amp; Tree Removal</h3>
+            <p>Clear overgrowth, remove unwanted trees, and reclaim property with efficient debris handling and a finished result that looks intentional, open, and ready for use.</p>
+          </article>
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>Demolition, Fencing &amp; Exterior Solutions</h3>
+            <p>From selective demolition to fencing and vinyl skirting, we provide practical improvements that enhance safety, appearance, and overall property performance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>A local company with the standards of a larger operation.</h2>
+          </div>
+          <p>Taylor Made Land Services, LLC is based in south Louisiana near the Acadiana area and serves clients who want clear communication, insured work, and dependable results.</p>
+        </div>
+        <div class="about">
+          <div class="about-visual">
+            <img src="/images/profile.jpg" alt="Taylor Made Land Services profile image">
+            <div class="overlay">
+              <strong style="display:block; font-size:1.15rem; margin-bottom:6px;">Built for property owners who value straight answers and solid work.</strong>
+              <span class="subtle">Local roots in Lafayette with the flexibility to take on projects statewide.</span>
+            </div>
+          </div>
+          <div class="about-panel">
+            <p>Taylor Made Land Services, LLC provides practical land and property services for clients who need a team that shows up prepared and delivers consistent results. Whether the goal is clearing a lot, removing trees, improving access, breaking down old structures, or refining the appearance of a property, the work is handled with care from start to finish.</p>
+            <p>We are fully insured and equipped for statewide work throughout Louisiana, with strong experience serving the Acadiana region and surrounding communities. Our approach is straightforward: understand the scope, communicate clearly, and complete the job with quality that reflects well on your property.</p>
+            <div class="about-list">
+              <div class="pill">Locally based in Lafayette, LA</div>
+              <div class="pill">Fully insured for peace of mind</div>
+              <div class="pill">Residential and commercial projects</div>
+              <div class="pill">Capable of statewide service</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Why clients choose Taylor Made Land Services.</h2>
+          </div>
+          <p>When a property needs work, the difference is in the discipline behind the project. Good equipment matters. Experience matters more.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust">
+            <strong>Insured and accountable</strong>
+            <span>Work is performed with a professional mindset that supports safer, more trustworthy project delivery.</span>
+          </div>
+          <div class="trust">
+            <strong>Clear communication</strong>
+            <span>Questions are answered directly, expectations are set early, and the scope stays organized.</span>
+          </div>
+          <div class="trust">
+            <strong>Versatile service range</strong>
+            <span>From dirt work to demolition and fencing, multiple needs can be handled through one dependable team.</span>
+          </div>
+          <div class="trust">
+            <strong>Louisiana-ready experience</strong>
+            <span>Local insight helps projects move efficiently across varying property types and conditions statewide.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Ready to move your property forward?</h2>
+            <p>Call Taylor Made Land Services to discuss your project in Lafayette, the Acadiana area, or anywhere in Louisiana. Whether you need clearing, removal, grading, or exterior improvements, we can help you determine the right next step.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn btn-primary" href="#contact">About</a>
+            <a class="btn btn-secondary" href="tel:+13372588818">Request a call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Contact Taylor Made Land Services</h2>
+          </div>
+          <p>Speak directly with a local team that understands land work, site prep, and property improvements in south Louisiana.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-item">
+              <div class="mini">P</div>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+13372588818">(337) 258-8818</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini">@</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:"> </a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini">L</div>
+              <div>
+                <strong>City</strong>
+                <span>Lafayette</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini">S</div>
+              <div>
+                <strong>Service Area</strong>
+                <span>South Louisiana, the Acadiana area, and statewide projects across Louisiana.</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <h3>Have a project in mind?</h3>
+            <p>Share a few details about the property, the scope of work, and your timeline. The team can help determine the best way to move forward.</p>
+            <form>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your name">
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" type="tel" placeholder="Your phone number">
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="Your email address">
+              </div>
+              <div class="field">
+                <label for="message">Project Details</label>
+                <textarea id="message" placeholder="Tell us what you need done"></textarea>
+              </div>
+              <button class="btn btn-primary" type="button">About</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:#fff; display:block; margin-bottom:6px;">Taylor Made Land Services</strong>
+          <span class="subtle">Lafayette, Louisiana · Fully insured · Statewide service</span>
+        </div>
+        <div class="subtle">Specializing in dirt work, land clearing, demolition, fencing, vinyl skirting, tree removal, shredding, and more.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
